@@ -31,7 +31,6 @@ def get_my_meter(request, meter_id):
         raise NotFound(f"Meter {meter_id} not found.")
 
 
-# ------------------------------------------------------------------ misc
 class HealthView(APIView):
     authentication_classes = []
     permission_classes = [AllowAny]
@@ -68,7 +67,6 @@ class BillEstimate(APIView):
         return Response(calculate_bill(kwh))
 
 
-# ------------------------------------------------------------------ meters
 class MeterList(generics.ListCreateAPIView):
     serializer_class = MeterSerializer
     filter_backends = [OrderingFilter]
@@ -95,7 +93,6 @@ class MeterDetail(generics.RetrieveUpdateDestroyAPIView):
         instance.delete()
 
 
-# ------------------------------------------------------------------ readings
 class ReadingList(generics.ListCreateAPIView):
     serializer_class = ReadingSerializer
     filter_backends = [OrderingFilter]
@@ -137,7 +134,6 @@ class ReadingDetail(generics.RetrieveUpdateDestroyAPIView):
         instance.delete()
 
 
-# ------------------------------------------------------------------ bills & analytics
 class MeterBill(APIView):
     """GET /api/meters/<id>/bill/?month=2026-10  (month optional: defaults to the latest)."""
 

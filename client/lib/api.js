@@ -12,7 +12,6 @@ export class ApiError extends Error {
   }
 }
 
-/** Calls the Django API, attaching the Supabase access token. Throws ApiError with a readable message. */
 export async function api(path, { method = "GET", body } = {}) {
   const { data } = await supabase.auth.getSession();
   const token = data.session?.access_token;

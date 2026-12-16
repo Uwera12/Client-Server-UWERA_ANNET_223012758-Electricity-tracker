@@ -24,7 +24,6 @@ export default function AuthProvider({ children }) {
     return () => sub.subscription.unsubscribe();
   }, []);
 
-  // Ask Django who this user is and what role they have.
   useEffect(() => {
     if (!session) return;
     let cancelled = false;

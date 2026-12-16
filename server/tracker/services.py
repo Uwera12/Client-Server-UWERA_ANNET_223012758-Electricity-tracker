@@ -1,4 +1,3 @@
-"""Business logic that is shared by several endpoints."""
 from collections import defaultdict
 from decimal import Decimal
 

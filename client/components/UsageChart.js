@@ -39,7 +39,6 @@ export default function UsageChart({ meterId = null, refreshKey = 0 }) {
 
   useEffect(load, [load, refreshKey]);
 
-  // For a single meter, also fetch the band-by-band breakdown of the chosen month.
   useEffect(() => {
     setBill(null);
     if (!meterId || !picked) return;

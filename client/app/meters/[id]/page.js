@@ -18,7 +18,7 @@ function MeterDetail() {
   const [error, setError] = useState(null);
   const [page, setPage] = useState(1);
   const [ordering, setOrdering] = useState("-read_date");
-  const [version, setVersion] = useState(0);       // bump to refresh table + chart
+  const [version, setVersion] = useState(0);
 
   useEffect(() => { api(`/meters/${id}/`).then(setMeter).catch(setMeterError); }, [id, version]);
 

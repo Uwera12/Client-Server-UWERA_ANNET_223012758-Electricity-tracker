@@ -118,12 +118,12 @@ class ReadingRuleTests(ApiTestCase):
         self.assertEqual(r.status_code, 201)
         self.assertEqual(r.json()["consumption_kwh"], 60.5)
 
-    def test_lower_reading_is_400_with_clear_message(self):          # the Break-it challenge
+    def test_lower_reading_is_400_with_clear_message(self):
         self.add(1000, date(2026, 9, 30))
         r = self.client.post(self.readings_url, {"kwh": 900, "read_date": "2026-10-31"}, format="json")
         self.assertEqual(r.status_code, 400)
         self.assertIn("cannot be lower than the previous one", r.json()["error"])
-        self.assertEqual(Reading.objects.count(), 1)                 # nothing was saved
+        self.assertEqual(Reading.objects.count(), 1)
 
     def test_equal_reading_is_allowed(self):
         self.add(1000, date(2026, 9, 30))
@@ -138,11 +138,11 @@ class ReadingRuleTests(ApiTestCase):
 
     def test_other_bad_input_is_400(self):
         cases = [
-            {"kwh": -5, "read_date": "2026-10-01"},                       # negative
-            {"kwh": "abc", "read_date": "2026-10-01"},                    # not a number
-            {"kwh": 10, "read_date": "31/10/2026"},                       # wrong date format
-            {"kwh": 10, "read_date": (date.today() + timedelta(days=3)).isoformat()},  # future
-            {"read_date": "2026-10-01"},                                  # missing kwh
+            {"kwh": -5, "read_date": "2026-10-01"},
+            {"kwh": "abc", "read_date": "2026-10-01"},
+            {"kwh": 10, "read_date": "31/10/2026"},
+            {"kwh": 10, "read_date": (date.today() + timedelta(days=3)).isoformat()},
+            {"read_date": "2026-10-01"},
         ]
         for body in cases:
             with self.subTest(body=body):
@@ -174,7 +174,7 @@ class ReadingRuleTests(ApiTestCase):
             self.add(1000 + i * 10, date(2026, 1, 1) + timedelta(days=i))
         page1 = self.client.get(self.readings_url).json()
         self.assertEqual((page1["count"], len(page1["results"])), (12, 10))
-        self.assertEqual(page1["results"][0]["read_date"], "2026-01-12")      # newest first by default
+        self.assertEqual(page1["results"][0]["read_date"], "2026-01-12")
         asc = self.client.get(self.readings_url + "?ordering=kwh&page_size=3").json()
         self.assertEqual([r["kwh"] for r in asc["results"]], [1000, 1010, 1020])
 
@@ -208,8 +208,8 @@ class BillAndAnalyticsTests(ApiTestCase):
     def test_bill_errors(self):
         self.add(1000, date(2026, 8, 31))
         url = f"/api/meters/{self.meter.id}/bill/"
-        self.assertEqual(self.client.get(url).status_code, 404)                   # no consumption yet
-        self.assertEqual(self.client.get(url + "?month=oct").status_code, 400)    # bad format
+        self.assertEqual(self.client.get(url).status_code, 404)
+        self.assertEqual(self.client.get(url + "?month=oct").status_code, 400)
         self.assertEqual(self.client.get("/api/meters/9999/bill/").status_code, 404)
 
     def test_analytics_only_counts_my_meters(self):
