@@ -1,6 +1,4 @@
-# Electricity Usage Tracker
-
-**Project Topic 106 — Business Information Technology**
+# Electricity Usage Tracker(Project 106)
 
 This web application helps households keep dated electricity meter readings in one place, review monthly consumption, and estimate costs. It addresses the difficulty of tracking usage by comparing readings manually.
 
@@ -8,7 +6,7 @@ This web application helps households keep dated electricity meter readings in o
 
 The **Next.js and React client** (`client/`) provides the pages and forms. The **Django REST API** (`server/`) verifies requests, enforces household data access, validates readings, and calculates usage and estimates. **Supabase** (`supabase/`) provides PostgreSQL storage and account authentication.
 
-Users can manage meters and dated readings. The system checks that readings do not decrease over time and calculates usage from the difference between successive readings. It displays monthly usage and estimates bills using tariff bands. Each household can access only its own data. Tariffs are sample values; the app does not connect to physical meters, process payments, or produce official bills.
+Users can manage meters and dated readings. The system checks that readings do not decrease over time and calculates usage from the difference between successive readings (the previous reading and the current added one). It displays monthly usage and estimates bills using tariff bands. Each household can access only its own data. Tariffs are sample values; the app does not connect to physical meters, process payments, or produce official bills.
 
 ## Run locally
 
